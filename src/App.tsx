@@ -1,22 +1,20 @@
-import { useState } from "react";
+
 import { Entete } from "./components/Entete";
 import { CarteProduit } from "./components/CarteProduit";
+import type { Produit } from "./types.ts";
+
+const catalogue: Produit[] = [
+  { id: 1, nom: "Boubou brodé", prix: 25000, categorie: "vetements", stock: 5 },
+  { id: 2, nom: "T-shirt", prix: 10000, categorie: "vetements", stock: 10 },
+  { id: 3, nom: "Sac", prix: 15000, categorie: "accessoires", stock: 3 },
+  { id: 4, nom: "Babouches", prix: 12000, categorie: "chaussures", stock: 0 },
+];
 
 export default function App() {
-  const [nombreArticles, setNombreArticles] = useState(0);
-
-  function ajouter() {
-    setNombreArticles(nombreArticles + 1);
-  }
-
   return (
-    <div className="page">
-      <Entete nombreArticles={nombreArticles} />
-      <main>
-        <CarteProduit nom="T-shirt" prix={20} onAjouter={ajouter} />
-        <CarteProduit nom="Casquette" prix={15} onAjouter={ajouter} />
-        <CarteProduit nom="Chaussures" prix={50} onAjouter={ajouter} />
-      </main>
-    </div>
+    <>
+      <Entete nombreArticles={0} />
+      <CarteProduit produit={catalogue[0]} />
+    </>
   );
-}
+} 
