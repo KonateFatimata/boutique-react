@@ -4,6 +4,7 @@ import { Catalogue } from "./components/Catalogue";
 import { Panier } from "./components/Panier.tsx";
 import type { Produit, LignePanier } from "./types.ts";
 import { ajouterAuPanier, retirerDuPanier, nombreArticles } from "./panier.ts";
+import BarreFiltres from "./components/BarreFiltres";  
 
 const catalogue: Produit[] = [
   { id: 1, nom: "Boubou brodé", prix: 25000, categorie: "vetements", stock: 5 },
@@ -37,21 +38,12 @@ export default function App() {
     <>
       <Entete nombreArticles={nombreArticles(lignes)} />
       <main className="page">
-        <div className="filtres">
-  <input
-    type="search"
-    placeholder="Rechercher un produit"
-    value={recherche}
-    onChange={(e) => setRecherche(e.target.value)}
-  />
-  <select value={categorie} onChange={(e) => setCategorie(e.target.value)}>
-    <option value="toutes">Toutes catégories</option>
-    <option value="vetements">Vêtements</option>
-    <option value="accessoires">Accessoires</option>
-    <option value="chaussures">Chaussures</option>
-    <option value="maison">Maison</option>
-  </select>
-</div>
+        <BarreFiltres
+  recherche={recherche}
+  categorie={categorie}
+  onRechercheChange={setRecherche}
+  onCategorieChange={setCategorie}
+/>
         <section>
           <Catalogue produits={produitsAffiches} onAjouter={handleAjouter} />
         </section>
