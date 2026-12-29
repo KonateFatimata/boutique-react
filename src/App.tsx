@@ -16,6 +16,8 @@ const catalogue: Produit[] = [
 
 export default function App() {
   const [lignes, setLignes] = useState<LignePanier[]>([]);
+  const [recherche, setRecherche] = useState("");
+  const [categorie, setCategorie] = useState("toutes");
 
   const handleAjouter = (produit: Produit) => {
     setLignes((lignesActuelles) => ajouterAuPanier(lignesActuelles, produit));
@@ -24,13 +26,34 @@ export default function App() {
   const handleRetirer = (id: number) => {
     setLignes((lignesActuelles) => retirerDuPanier(lignesActuelles, id));
   };
+  const texte = recherche.trim().toLowerCase();
+  const produitsAffiches = catalogue.filter((p) => {
+  const bonneCategorie = categorie === "toutes" || p.categorie === categorie;
+  const bonNom = p.nom.toLowerCase().includes(texte);
+  return bonneCategorie && bonNom;
+});
 
   return (
     <>
       <Entete nombreArticles={nombreArticles(lignes)} />
       <main className="page">
+        <div className="filtres">
+  <input
+    type="search"
+    placeholder="Rechercher un produit"
+    value={recherche}
+    onChange={(e) => setRecherche(e.target.value)}
+  />
+  <select value={categorie} onChange={(e) => setCategorie(e.target.value)}>
+    <option value="toutes">Toutes catégories</option>
+    <option value="vetements">Vêtements</option>
+    <option value="accessoires">Accessoires</option>
+    <option value="chaussures">Chaussures</option>
+    <option value="maison">Maison</option>
+  </select>
+</div>
         <section>
-          <Catalogue produits={catalogue} onAjouter={handleAjouter} />
+          <Catalogue produits={produitsAffiches} onAjouter={handleAjouter} />
         </section>
         <Panier lignes={lignes} onRetirer={handleRetirer} />
       </main>
